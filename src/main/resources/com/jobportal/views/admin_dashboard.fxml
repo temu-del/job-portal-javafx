@@ -2,45 +2,128 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="12.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.controller.AdminDashboardController">
-    <padding>
-        <Insets bottom="18.0" left="24.0" right="24.0" top="18.0" />
-    </padding>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.controller.AdminDashboardController">
+    <content>
+        <VBox alignment="CENTER" spacing="12.0">
+            <padding>
+                <Insets bottom="18.0" left="24.0" right="24.0" top="18.0" />
+            </padding>
 
-    <HBox alignment="CENTER_LEFT" spacing="12.0">
-        <Label fx:id="welcomeLabel" text="Welcome, Admin">
-            <font>
-                <Font name="System Bold" size="18.0" />
-            </font>
-        </Label>
-        <HBox HBox.hgrow="ALWAYS" />
-        <Button onAction="#handleLogout" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" text="Logout" />
-    </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label fx:id="welcomeLabel" text="Welcome, Admin">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <HBox HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleLogout" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" text="Logout" />
+            </HBox>
 
-    <Label style="-fx-font-weight: bold;" text="Employers (Pending, Approved &amp; Rejected)" />
+            <Label style="-fx-font-weight: bold;" text="Employers (Pending, Approved &amp; Rejected)" />
 
-    <TableView fx:id="employersTable" prefHeight="240.0">
-        <columns>
-            <TableColumn fx:id="empIdColumn" prefWidth="65.0" text="ID" />
-            <TableColumn fx:id="empUsernameColumn" prefWidth="150.0" text="Username" />
-            <TableColumn fx:id="empEmailColumn" prefWidth="200.0" text="Email" />
-            <TableColumn fx:id="empRoleColumn" prefWidth="110.0" text="Role" />
-            <TableColumn fx:id="empStatusColumn" prefWidth="115.0" text="Status" />
-        </columns>
-    </TableView>
+            <TableView fx:id="employersTable" prefHeight="180.0">
+                <columns>
+                    <TableColumn fx:id="empIdColumn" prefWidth="65.0" text="ID" />
+                    <TableColumn fx:id="empUsernameColumn" prefWidth="150.0" text="Username" />
+                    <TableColumn fx:id="empEmailColumn" prefWidth="200.0" text="Email" />
+                    <TableColumn fx:id="empRoleColumn" prefWidth="110.0" text="Role" />
+                    <TableColumn fx:id="empStatusColumn" prefWidth="115.0" text="Status" />
+                </columns>
+            </TableView>
 
-    <HBox alignment="CENTER" spacing="12.0">
-        <Button fx:id="approveButton" onAction="#handleApproveEmployer" style="-fx-background-color: #2e8b57; -fx-text-fill: white; -fx-font-weight: bold;" text="Approve Employer" />
-        <Button fx:id="disapproveButton" onAction="#handleDisapproveEmployer" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" text="Disapprove Employer" />
-        <Button fx:id="refreshButton" onAction="#handleRefreshEmployers" style="-fx-background-color: #0275d8; -fx-text-fill: white; -fx-font-weight: bold;" text="Refresh" />
-    </HBox>
+            <HBox alignment="CENTER" spacing="12.0">
+                <Button fx:id="approveButton" onAction="#handleApproveEmployer" style="-fx-background-color: #2e8b57; -fx-text-fill: white; -fx-font-weight: bold;" text="Approve Employer" />
+                <Button fx:id="disapproveButton" onAction="#handleDisapproveEmployer" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" text="Disapprove Employer" />
+                <Button fx:id="refreshButton" onAction="#handleRefreshEmployers" style="-fx-background-color: #0275d8; -fx-text-fill: white; -fx-font-weight: bold;" text="Refresh" />
+            </HBox>
 
-    <Label fx:id="statusLabel" textFill="#2e8b57" />
-</VBox>
+            <Label fx:id="statusLabel" textFill="#2e8b57" />
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold; -fx-font-size: 15px;" text="Manage System (System Summary)" />
+
+            <HBox alignment="CENTER" spacing="16.0">
+                <Label fx:id="totalUsersLabel" style="-fx-font-weight: bold;" text="Users: 0" />
+                <Label fx:id="totalEmployersLabel" style="-fx-font-weight: bold;" text="Employers: 0" />
+                <Label fx:id="totalJobSeekersLabel" style="-fx-font-weight: bold;" text="Job Seekers: 0" />
+                <Label fx:id="totalJobsLabel" style="-fx-font-weight: bold;" text="Jobs: 0" />
+            </HBox>
+
+            <HBox alignment="CENTER" spacing="16.0">
+                <Label fx:id="totalApplicationsLabel" style="-fx-font-weight: bold;" text="Applications: 0" />
+                <Label fx:id="totalCvsLabel" style="-fx-font-weight: bold;" text="CVs: 0" />
+                <Label fx:id="totalTemplatesLabel" style="-fx-font-weight: bold;" text="CV Templates: 0" />
+                <Button onAction="#handleRefreshSystemSummary" style="-fx-background-color: #343a40; -fx-text-fill: white; -fx-font-weight: bold;" text="Refresh Summary" />
+            </HBox>
+
+            <Label fx:id="systemSummaryStatusLabel" />
+            <Separator />
+
+            <Label style="-fx-font-weight: bold; -fx-font-size: 15px;" text="Prepare CV Template" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <TextField fx:id="templateTitleField" promptText="Template Title (e.g., Standard IT CV)" HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="templateSelector" onAction="#handleSelectTemplate" prefWidth="210.0" promptText="Saved Templates" />
+            </HBox>
+
+            <TextArea fx:id="templateContentArea" prefRowCount="6" promptText="FULL NAME:&#10;EMAIL / PHONE:&#10;EDUCATION:&#10;SKILLS:&#10;EXPERIENCE:" wrapText="true" />
+
+            <HBox alignment="CENTER" spacing="10.0">
+                <Button onAction="#handleLoadDefaultTemplate" style="-fx-background-color: #5bc0de; -fx-text-fill: white; -fx-font-weight: bold;" text="Load Default" />
+                <Button onAction="#handleSaveTemplate" style="-fx-background-color: #2e8b57; -fx-text-fill: white; -fx-font-weight: bold;" text="Save Template" />
+                <Button onAction="#handleDeleteTemplate" style="-fx-background-color: #c62828; -fx-text-fill: white; -fx-font-weight: bold;" text="Delete Template" />
+            </HBox>
+
+            <Label fx:id="templateStatusLabel" />
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold; -fx-font-size: 15px;" text="Manage Users (CRUD)" />
+
+            <TableView fx:id="usersTable" onMouseClicked="#handleSelectUserRow" prefHeight="200.0">
+                <columns>
+                    <TableColumn fx:id="userIdColumn" prefWidth="65.0" text="ID" />
+                    <TableColumn fx:id="userUsernameColumn" prefWidth="150.0" text="Username" />
+                    <TableColumn fx:id="userEmailColumn" prefWidth="200.0" text="Email" />
+                    <TableColumn fx:id="userRoleColumn" prefWidth="115.0" text="Role" />
+                    <TableColumn fx:id="userStatusColumn" prefWidth="115.0" text="Status" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER" spacing="10.0">
+                <TextField fx:id="userUsernameField" prefWidth="150.0" promptText="Username" />
+                <TextField fx:id="userEmailField" prefWidth="190.0" promptText="Email" />
+                <PasswordField fx:id="userPasswordField" prefWidth="150.0" promptText="Password (new/update)" />
+            </HBox>
+
+            <HBox alignment="CENTER" spacing="10.0">
+                <ComboBox fx:id="userRoleCombo" prefWidth="140.0" promptText="Role" />
+                <ComboBox fx:id="userStatusCombo" prefWidth="140.0" promptText="Status" />
+                <Button onAction="#handleClearUserForm" style="-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-weight: bold;" text="Clear" />
+            </HBox>
+
+            <HBox alignment="CENTER" spacing="10.0">
+                <Button onAction="#handleAddUser" style="-fx-background-color: #2e8b57; -fx-text-fill: white; -fx-font-weight: bold;" text="Add User" />
+                <Button onAction="#handleUpdateUser" style="-fx-background-color: #0275d8; -fx-text-fill: white; -fx-font-weight: bold;" text="Update User" />
+                <Button onAction="#handleDeleteUser" style="-fx-background-color: #c62828; -fx-text-fill: white; -fx-font-weight: bold;" text="Delete User" />
+                <Button onAction="#handleRefreshUsers" style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-weight: bold;" text="Refresh Users" />
+            </HBox>
+
+            <Label fx:id="userCrudStatusLabel" />
+        </VBox>
+    </content>
+</ScrollPane>
