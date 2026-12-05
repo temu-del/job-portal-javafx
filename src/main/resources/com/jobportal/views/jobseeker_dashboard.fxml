@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="8.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.controller.JobSeekerDashboardController">
+    <padding>
+        <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label fx:id="welcomeLabel" text="Welcome, Job Seeker">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Label>
+        <HBox HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleLogout" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" text="Logout" />
+    </HBox>
+
+    <Label text="Available Jobs" style="-fx-font-weight: bold;" />
+    <TableView fx:id="jobsTable" prefHeight="120.0">
+        <columns>
+            <TableColumn fx:id="jobIdColumn" prefWidth="55.0" text="ID" />
+            <TableColumn fx:id="jobTitleColumn" prefWidth="175.0" text="Title" />
+            <TableColumn fx:id="jobLocationColumn" prefWidth="135.0" text="Location" />
+            <TableColumn fx:id="jobSalaryColumn" prefWidth="115.0" text="Salary" />
+        </columns>
+    </TableView>
+
+    <TextArea fx:id="jobDetailsArea" editable="false" prefHeight="52.0" promptText="Select a job to view full description..." wrapText="true" />
+
+    <TextField fx:id="cvTitleField" promptText="CV Title (e.g., Java Developer CV)" />
+    <TextArea fx:id="cvContentArea" prefHeight="58.0" promptText="Write your CV / summary / skills / experience here..." wrapText="true" />
+
+    <HBox alignment="CENTER" spacing="10.0">
+        <Button onAction="#handleSaveCv" style="-fx-background-color: #5bc0de; -fx-text-fill: white; -fx-font-weight: bold;" text="Save CV" />
+        <Button onAction="#handleApplyJob" style="-fx-background-color: #2e8b57; -fx-text-fill: white; -fx-font-weight: bold;" text="Apply for Job" />
+        <Button onAction="#handleRefreshJobs" style="-fx-background-color: #0275d8; -fx-text-fill: white; -fx-font-weight: bold;" text="Refresh" />
+    </HBox>
+
+    <Label text="My Applications &amp; Status" style="-fx-font-weight: bold;" />
+    <TableView fx:id="myApplicationsTable" prefHeight="115.0">
+        <columns>
+            <TableColumn fx:id="myAppIdColumn" prefWidth="55.0" text="App ID" />
+            <TableColumn fx:id="myAppJobTitleColumn" prefWidth="165.0" text="Job Title" />
+            <TableColumn fx:id="myAppLocationColumn" prefWidth="120.0" text="Location" />
+            <TableColumn fx:id="myAppCvColumn" prefWidth="120.0" text="CV Used" />
+            <TableColumn fx:id="myAppStatusColumn" prefWidth="95.0" text="Status" />
+        </columns>
+    </TableView>
+
+    <Label fx:id="statusLabel" textFill="#2e8b57" />
+</VBox>

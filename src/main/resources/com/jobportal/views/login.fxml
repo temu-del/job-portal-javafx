@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jobportal.controller.LoginController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Job Portal Login" />
+
+    <TextField fx:id="emailField" promptText="Enter Email" maxWidth="250" />
+    
+    <PasswordField fx:id="passwordField" promptText="Enter Password" maxWidth="250" />
+
+    <Button text="Login" onAction="#handleLogin" prefWidth="100" style="-fx-background-color: #007bff; -fx-text-fill: white;" />
+
+    <Button text="Don't have an account? Register" onAction="#openRegisterPage" style="-fx-background-color: transparent; -fx-text-fill: blue; -fx-underline: true;" />
+
+    <Label fx:id="errorLabel" textFill="red" />
+</VBox>
